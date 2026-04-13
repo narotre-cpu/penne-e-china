@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.8">
+<title>Il mondo che la china racconta.</title>
+
+<style>
+
+/* ------------------ STILE BASE PAGINA ------------------ */
+
+body {
+margin: 0;
+font-family: 'Georgia', serif;
+background-color: #0D0D0D;
+color: #F2EDE4;
+line-height: 1.0;
+}
+
+section {
+padding: 80px 20px;
+max-width: 1000px;
+margin: auto;
+}
+
+h1, h2, h3 {
+font-weight: normal;
+}
+
+button {
+background: none;
+border: 1px solid #F2EDE4;
+color: #F2EDE4;
+padding: 10px 20px;
+margin: 10px 10px 0 0;
+cursor: pointer;
+}
+
+.hero {
+text-align: center;
+padding-top: 120px;
+}
+
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 20px;
+}
+
+.box {
+border: 1px solid #8A817C;
+padding: 20px;
+}
+
+/* ------------------ SLIDESHOW ------------------ */
+
+.slider {
+    position: relative;
+    width: 100%;
+    max-width: 900px; /* limite elegante per desktop */
+    height: auto;
+    overflow: hidden;
+    border-radius: 10px;
+    margin: 40px auto;
+    max-height: 80vh;
+    padding-bottom: 70px;
+}
+
+.slides {
+display: flex;
+width: 100%;
+height: 100%;
+transition: transform 0.5s ease;
+}
+
+.slide {
+min-width: 100%;
+height: 100%;
+cursor: pointer;
+}
+
+.slide img {
+max-width: 100%;
+max-height: 100%;
+width: auto;
+height: auto;
+object-fit: contain;
+display: block;
+margin: 0 auto;
+cursor: pointer;
+background: #000;
+transition: transform 0.3s ease;
+}
+
+.slideshow-container {
+position: relative;
+max-width: 500px;
+width: 90%;
+margin: auto;
+overflow: hidden;
+max-height: 80vh;
+}
+
+/* BOTTONI SLIDESHOW */
+.prev, .next {
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+background: rgba(0,0,0,0.5);
+color: white;
+border: none;
+padding: 10px;
+cursor: pointer;
+font-size: 18px;
+}
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.dots { display: none; }
+
+/* MODALE */
+.modal {
+display: none;
+position: fixed;
+z-index: 10;
+left: 0;
+top: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.9);
+justify-content: center;
+align-items: center;
+overflow: hidden;
+}
+
+.modal img {
+max-width: none;
+max-height: none;
+transform-origin: center center;
+cursor: grab;
+transition: transform 0.1s ease-out;
+}
+
+.modal img:active {
+cursor: grabbing;
+}
+
+.caption {
+    color: white;
+    margin-top: 10px;
+}
+
+.close {
+position: absolute;
+top: 20px;
+right: 30px;
+color: white;
+font-size: 30px;
+cursor: pointer;
+}
+
+/* ------------------ ICONE CONTATTO ------------------ */
+
+.contatti-fissi {
+position: fixed;
+bottom: 20px;
+right: 20px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+z-index: 1000;
+}
+
+.icona img {
+width: 45px;
+height: 45px;
+transition: all 0.3s ease;
+border-radius: 50%;
+}
+
+.icona img:hover {
+transform: scale(1.2);
+box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+/* ------------------ RESPONSIVE ------------------ */
+
+/* Smartphone piccoli (max 480px) */
+@media (max-width: 480px) {
+
+h1, h2 {
+font-size: 28px !important;
+line-height: 1.2;
+}
+
+section {
+padding: 40px 15px;
+}
+
+.slideshow-container {
+max-width: 100%;
+max-height: 70vh;
+}
+
+.slide img {
+max-height: 65vh;
+}
+
+.prev, .next {
+font-size: 22px;
+padding: 8px;
+}
+
+.caption {
+font-size: 12px;
+padding: 6px;
+}
+}
+
+/* Smartphone grandi e tablet verticali (481px – 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+
+h1, h2 {
+font-size: 34px !important;
+}
+
+section {
+padding: 50px 20px;
+}
+
+.slideshow-container {
+max-width: 90%;
+max-height: 75vh;
+}
+
+.slide img {
+max-height: 70vh;
+}
+
+.prev, .next {
+font-size: 26px;
+padding: 10px;
+}
+}
+
+/* Tablet orizzontali e piccoli laptop (769px – 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+h1, h2 {
+font-size: 40px !important;
+}
+
+.slideshow-container {
+max-width: 600px;
+max-height: 80vh;
+}
+
+.slide img {
+max-height: 75vh;
+}
+}
+/* Desktop e schermi grandi (da 1025px in su) */
+@media (min-width: 1025px) {
+
+h1, h2 {
+    font-size: 46px;
+    line-height: 1.2;
+}
+
+section {
+    padding: 70px 40px;
+}
+
+/* Limita la larghezza dello slideshow */
+.slideshow-container {
+    max-width: 900px;
+    margin: 0 auto;
+    max-height: 80vh;
+}
+
+/* Mantieni le immagini proporzionate */
+.slide img {
+    max-height: 75vh;
+    width: auto;
+}
+
+/* Frecce più eleganti e proporzionate */
+.prev, .next {
+    font-size: 32px;
+    padding: 12px;
+}
+
+/* Didascalia più leggibile */
+.caption {
+    font-size: 16px;
+    padding: 8px 12px;
+}
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero" style="max-width:800px;">
+<h1 style="font-size:48px;">Il mondo che la china racconta.</h1>
+<h2 style="font-size:48px; line-height:1.2;">
+Disegni a china che ricordano l’incisione e il segno contemporaneo
+</h2>
+<p style="margin-top:20px; color:#bfb7b2;">
+Opere originali e percorsi di disegno per chi cerca un segno autentico, essenziale, senza tempo.
+</p>
+</section>
+
+<!-- FRASE CENTRALE -->
+<p style="text-align:center; margin-top:50px;">
+Ogni tratto nasce da una ricerca lenta, fatta di materia, segno e silenzio.
+</p>
+
+<!-- SLIDESHOW -->
+<div class="slider" id="slider">
+<div class="slides" id="slides">
+
+  <div class="slide">
+            <img src="immagini/foto1.webp" onclick="openModal(this)">
+            <div class="caption">Riproduzione su cartoncino liscio A3 con taedtle pigment liner 0.05. Arco di Tito a Roma in una acquaforte del 1750 circa del grande maestro Giovanni Battista Piranesi. </div>
+
+</div>
+         <div class="slide">
+            <img src="immagini/foto2.webp" onclick="openModal(this)">
+            <div class="caption">Cartoncino liscio A4 con penna pilot nera a punta fine. </div>
+
+</div>
+
+         <div class="slide">
+            <img src="immagini/foto3.webp" onclick="openModal(this)">
+            <div class="caption">Riproduzione foto trovata nel web Veduta della città di  Urbino PU Italia. Cartoncino liscio A3 con penna pilot punta fine. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto4.webp" onclick="openModal(this)">
+            <div class="caption">Cartoncino liscio A4 con penna staedtler punta media. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto5.webp" onclick="openModal(this)">
+            <div class="caption">Foto presa nel web. Cartoncino liscio A4 con staedtler penna nera punta media. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto6.webp" onclick="openModal(this)">
+            <div class="caption">Ponte Mammolo Roma. Distrutto dai francesi nel 1849, i resti sono ancora visibili. In seguito venne ricostruito nelle vicinanze. Riproduzione dell'incisione di Giuseppe Vasi del 1754 su cartoncino liscio A3 fatto con rapidograph 0.02. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto7.webp" onclick="openModal(this)">
+            <div class="caption">Veduta di Castel Sant'Angelo Roma in una opera di fine 1700 di Francesco Morelli. Cartoncino liscio A3 fatto con pilot nera a punta fine. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto8.webp" onclick="openModal(this)">
+            <div class="caption">Schizzo di fantasia su foglio A4 fatto con bic nera. </div>
+
+</div>
+ 
+          <div class="slide">
+            <img src="immagini/foto9.webp" onclick="openModal(this)">
+            <div class="caption">Cartoncino liscio A3 fatto con penna staedtler punta media. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto10.webp" onclick="openModal(this)">
+            <div class="caption">Immagine presa dal web, non sono riuscito a capire se è una foto o un dipinto. Comunque è una bella sensazione visiva e l'ho riprodotto. Cartoncino liscio A3 fatto con Pilot punta fine nera. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto11.webp" onclick="openModal(this)">
+            <div class="caption">Foto presa dal web. Riprodotto su cartoncino liscio A4 con staedtler pigment liner 0.05 nera. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto12.webp" onclick="openModal(this)">
+            <div class="caption">A3 cartoncino liscio fatto con penne biro colorate. Soggetto: Barrea (AQ). </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto13.webp" onclick="openModal(this)">
+            <div class="caption">Soggetto pensato insieme all'IA. Disegnato su cartoncino liscio A4 con staedtler pigment liner 0.05 e penne bic colorate. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto14.webp" onclick="openModal(this)">
+            <div class="caption">Immagine presa dal web, credo sia una foto, se è un dipinto l'autore non me ne voglia per la brutta copia. Cartoncino liscio A4 con staedtler pigment liner 0.05. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto15.webp" onclick="openModal(this)">
+            <div class="caption">Immagine presa dal web. Cartoncino liscio 24x33 cm fatto con staedtler pigment liner 0.05 nera. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto16.webp" onclick="openModal(this)">
+            <div class="caption">Riproduzione della foto di piazza della bocca della verità Roma, di fine secolo XIX. Cartoncino liscio A3 fatto con staedtler pigment liner 0.05. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto17.webp" onclick="openModal(this)">
+            <div class="caption">A4 cartoncino liscio fatto con staedtler pigment liner 0.05 nera. Navelli AQ Italia, borgo medievale. </div>
+
+</div>
+ 
+          <div class="slide">
+            <img src="immagini/foto18.webp" onclick="openModal(this)">
+            <div class="caption">Immagine presa dal web. Cartoncino liscio A4 con staedtler pigment liner 0.05 nera. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto19.webp" onclick="openModal(this)">
+            <div class="caption">Preso spunto da un'immagine del web. Cartoncino liscio A4 disegnato con Staedtler pigment liner 0.05 nera. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto20.webp" onclick="openModal(this)">
+            <div class="caption">Immagine del web. Penna bic cristal a punta fine nera su cartoncino liscio A4. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto21.webp" onclick="openModal(this)">
+            <div class="caption">Ancora cartoncino liscio A4 con penna bic cristal a punta fine nera. Immagine del web. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto22.webp" onclick="openModal(this)">
+            <div class="caption">Sempre cartoncino liscio A4 con penna bic cristal a punta fine nera. Immagine del web. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto23.webp" onclick="openModal(this)">
+            <div class="caption">Cartoncino liscio A4 con penna bic cristal nera a punta fine. Immagine presa dal web. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto24.webp" onclick="openModal(this)">
+            <div class="caption">Bic cristal punta fine nera. Foglio liscio 24x33. Foto presa dal web. Disegno divertente! </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto25.webp" onclick="openModal(this)">
+            <div class="caption">Foto presa da web. Foglio liscio 24x33 disegnato con bic nera cristal a punta fine. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto26.webp" onclick="openModal(this)">
+            <div class="caption">Foglio liscio 24x33 cm. Staedtler pigment liner 0.05. Foto proveniente dalla rete. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto27.webp" onclick="openModal(this)">
+            <div class="caption">Foglio liscio 24x33 cm. Bic cristal fine black. Foto proveniente dalla rete. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto28.webp" onclick="openModal(this)">
+            <div class="caption">A3 foglio ruvido con bic colorate, la Tuscia VT. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto29.webp" onclick="openModal(this)">
+            <div class="caption">A4 pilot punta fina. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto30.webp" onclick="openModal(this)">
+            <div class="caption">A4 matite colorate carbotello. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto31.webp" onclick="openModal(this)">
+            <div class="caption">A4 rapidograph 0.2. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto32.webp" onclick="openModal(this)">
+            <div class="caption">A3 bic colorate. </div>
+
+</div>
+ 
+          <div class="slide">
+            <img src="immagini/foto33.webp" onclick="openModal(this)">
+            <div class="caption">A4 penne colorate. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto34.webp" onclick="openModal(this)">
+            <div class="caption">A4 staedtler pigment liner 0.2. Veroli FR. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto35.webp" onclick="openModal(this)">
+            <div class="caption">A4 penne colorate. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto36.webp" onclick="openModal(this)">
+            <div class="caption">A4 penne colorate. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto37.webp" onclick="openModal(this)">
+            <div class="caption">Fagnano (CS). A3 liscio con penne colorate. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto38.webp" onclick="openModal(this)">
+            <div class="caption">Foto presa nel web. A4 su cartoncio liscio con staedtler pigment 0.2. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto39.webp" onclick="openModal(this)">
+            <div class="caption">Preso spunto da un'opera presa dal web, non riesco a risalire all'artista. Disegnato su cartoncino liscio A4 con rapidograph 0.3. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto40.webp" onclick="openModal(this)">
+            <div class="caption">A4 liscio disegnato con penna a china 0.3. Erano tanti anni che non usavo un rapidograph e devo dire che è stato fantastico. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto41.webp" onclick="openModal(this)">
+            <div class="caption">A4 liscio con pilot fine. È stato divertente copiare quest'opera, spero che l'artista non se la prenda a male. </div>
+
+</div>
+ 
+          <div class="slide">
+            <img src="immagini/foto42.webp" onclick="openModal(this)">
+            <div class="caption">A4 paesaggio di fantasia, fatto con pigment 0.2. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto43.webp" onclick="openModal(this)">
+            <div class="caption">Cartoncino liscio A4 con penna stilografica. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto44.webp" onclick="openModal(this)">
+            <div class="caption">Penna stilografica e matita morbida su A4 liscio. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto45.webp" onclick="openModal(this)">
+            <div class="caption">...vecchi ricordi...matite colorate su foglio ruvido A3, immagine presa dal web. È stato divertente. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto46.webp" onclick="openModal(this)">
+            <div class="caption">A3 matite morbide, spunto da dipinto preso sul web. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto47.webp" onclick="openModal(this)">
+            <div class="caption">A4 penna bic nera a punta fine, immagine del web. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto48.webp" onclick="openModal(this)">
+            <div class="caption">A4 con pilot nera. </div>
+
+</div>
+
+         <div class="slide">
+            <img src="immagini/foto49.webp" onclick="openModal(this)">
+            <div class="caption">A4 con bic nera cristal a punta fine, immagine del web. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto50.webp" onclick="openModal(this)">
+            <div class="caption">Foglio A3 disegnato con staedtler nera, immagine presa in rete. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto51.webp" onclick="openModal(this)">
+            <div class="caption">Foglio A4, usato pilot punta fine nera. </div>
+
+</div>
+ 
+          <div class="slide">
+            <img src="immagini/foto52.webp" onclick="openModal(this)">
+            <div class="caption">A4 penna nera. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto53.webp" onclick="openModal(this)">
+            <div class="caption">Immagine presa nel web. Penne bic colorate su carta cm 24 x 33. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto54.webp" onclick="openModal(this)">
+            <div class="caption">Penne bic colorate su carta cm 24 x 33. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto55.webp" onclick="openModal(this)">
+            <div class="caption">Penna nera Staedtler su carta cm 24 x 33. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto56.webp" onclick="openModal(this)">
+            <div class="caption">Penna nera Staedtler su carta cm 24 x 33. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto57.webp" onclick="openModal(this)">
+            <div class="caption">Penna Staedtler nera su cartoncino 100 x 70 cm. Riproduzione da foto del paese spagnolo Pals. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto58.webp" onclick="openModal(this)"> 
+            <div class="caption">Veduta di Sorano GR. Foglio liscio cm 33 x48 penna Pilot nera a punta fine. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto59.webp" onclick="openModal(this)">
+            <div class="caption">Villaggio pescatori, penna Staedtler su cartoncino cm 35x50. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto60.webp" onclick="openModal(this)">
+            <div class="caption">Copia di una stampa di Antonio Carbonati del teatro Marcello e Tempio D'Apollo (Roma). Su cartoncino liscio cm 35x50 fatto con penna stilografica. </div>
+
+</div>
+ 
+          <div class="slide">
+            <img src="immagini/foto61.webp" onclick="openModal(this)">
+            <div class="caption">Viterbo. Quartiere San Pellegrino. su cartoncino liscio cm 35x50 con penna nera. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto62.webp" onclick="openModal(this)">
+            <div class="caption">Veduta del castello di Bracciano, penna Staedtler su cartoncino cm 35x50. </div>
+
+</div>
+
+          <div class="slide">
+            <img src="immagini/foto63.webp" onclick="openModal(this)">
+            <div class="caption">Roma antica. China e colori pastello. Su cartoncino liscio cm 35x50. </div>
+
+</div>
+
+ </div> <!-- fine slides -->
+
+    <button class="prev">❮</button>
+    <button class="next">❯</button>
+    <div class="dots" id="dots"></div>
+
+</div> <!-- fine slider -->
+
+<!-- MODALE -->
+<div class="modal" id="modal">
+<span class="close">&times;</span>
+<img id="modalImg">
+<div class="caption" id="caption"></div>
+</div>
+
+<!-- COSA OFFRI -->
+<section class="grid">
+<div class="box">
+<h3>Opere</h3>
+<p>Disegni originali a china unici, realizzati con un approccio ispirato all’incisione.</p>
+</div>
+
+<div class="box">
+<h3>Metodo</h3>
+<p>Un lavoro sul segno che unisce tecnica e ricerca personale, tra controllo e libertà.</p>
+</div>
+
+<div class="box">
+<h3>Lezioni</h3>
+<p>Percorsi di disegno per sviluppare uno stile consapevole, dalla teoria visiva alla tecnica fino all’espressione personale.</p>
+</div>
+</section>
+
+<!-- APPROCCIO -->
+<section style="max-width:700px; text-align:center;">
+<p style="font-size:20px; line-height:1.8;">
+Il disegno non è solo rappresentazione.<br>
+È un modo di vedere, selezionare, incidere la realtà.<br><br>
+Lavoro con la china come fosse una lastra: ogni segno è definitivo, ogni errore diventa parte del linguaggio.
+</p>
+</section>
+
+<!-- LEZIONI -->
+<section>
+<h2>Lezioni</h2>
+<p>Imparare a disegnare non significa copiare, ma costruire uno sguardo.</p>
+
+<ul>
+<li>Tecnica della penna a china</li>
+<li>Studio del segno</li>
+<li>Approccio personale al disegno</li>
+</ul>
+
+<button onclick="alert('Inizia il percorso. Costruisci il tuo segno e scopri il piacere di lasciare una traccia. Non serve saper disegnare: basta guardare, ascoltare, provare. Il metodo accompagna bambini, principianti e curiosi a trovare la propria linea, con esercizi semplici e progressivi. Imparerai a osservare davvero, a scegliere cosa tracciare, a dare ritmo alle linee senza paura di sbagliare. Alla fine ogni tratto parlerà di te: del tuo modo di vedere, della tua sensibilità, del tuo tempo. Un percorso che non insegna solo a disegnare, ma a vedere.')">
+SCOPRI LE LEZIONI
+</button>
+</section>
+
+<!-- CHI SEI -->
+<section>
+<h2>Chi sono</h2>
+<p>
+Disegno per esplorare il rapporto tra segno e tempo.<br><br>
+Il mio lavoro nasce dall’incontro tra tecniche tradizionali e una ricerca personale sul tratto.
+</p>
+
+<button onclick="alert('Approfondiamo la ricerca. Scopriamo il percorso. Entriamo nel processo. Esploriamo il lavoro. Alla fine vedrai il tuo segno trasformarsi, crescere, prendere voce.')">
+SCOPRI DI PIÙ
+</button>
+</section>
+
+<!-- CHIUSURA -->
+<section style="text-align:center;">
+<h2>Segni che restano.</h2>
+</section>
+
+<!-- ICONE CONTATTO -->
+<div class="contatti-fissi">
+
+<a href="https://wa.me/393711356357?text=Ciao%2C%20ho%20visto%20il%20tuo%20sito%20e%20sono%20interessato%20alle%20tue%20opere%20o%20alle%20tue%20lezioni.%20Vorrei%20avere%20maggiori%20informazioni."
+target="_blank" class="icona">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+</a>
+
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=narotre@gmail.com&su=Richiesta%20informazioni&body=Ciao%2C%20ho%20visto%20il%20tuo%20sito%20e%20sono%20interessato%20alle%20tue%20opere%20o%20alle%20tue%20lezioni.%20Vorrei%20avere%20maggiori%20informazioni."
+target="_blank" class="icona">
+<img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email">
+</a>
+
+</div>
+
+<!-- JAVASCRIPT SLIDESHOW -->
+<script>
+const slides = document.querySelectorAll('.slide');
+const slidesContainer = document.getElementById('slides');
+const slider = document.getElementById('slider');
+
+let index = 0;
+let interval;
+
+/* AGGIORNA SLIDER */
+function updateSlider() {
+    slidesContainer.style.transform = `translateX(-${index * 100}%)`;
+}
+
+function nextSlide() {
+    index = (index + 1) % slides.length;
+    updateSlider();
+}
+
+function prevSlide() {
+    index = (index - 1 + slides.length) % slides.length;
+    updateSlider();
+}
+
+/* BOTTONI */
+document.querySelector('.next').onclick = nextSlide;
+document.querySelector('.prev').onclick = prevSlide;
+
+/* AUTO SLIDE */
+function startAutoSlide() {
+    interval = setInterval(nextSlide, 3000);
+}
+
+function stopAutoSlide() {
+    clearInterval(interval);
+}
+
+startAutoSlide();
+
+/* FERMA SLIDER AL PASSAGGIO DEL MOUSE */
+slider.addEventListener('mouseenter', stopAutoSlide);
+slider.addEventListener('mouseleave', startAutoSlide);
+
+/* MODALE */
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modalImg');
+const caption = document.getElementById('caption');
+
+slides.forEach(slide => {
+    slide.addEventListener('click', () => {
+        modal.style.display = 'flex';
+        modalImg.src = slide.querySelector('img').src;
+        caption.textContent = slide.dataset.caption;
+
+        /* RESET ZOOM */
+        scale = 1;
+        posX = 0;
+        posY = 0;
+        modalImg.style.transform = `translate(0px, 0px) scale(1)`;
+    });
+});
+
+/* CHIUDI MODALE */
+document.querySelector('.close').onclick = () => modal.style.display = 'none';
+window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+
+/* ZOOM + PAN */
+let scale = 1;
+let posX = 0;
+let posY = 0;
+let isDragging = false;
+let startX, startY;
+
+/* ZOOM CON ROTELLA */
+modalImg.addEventListener('wheel', (e) => {
+    e.preventDefault();
+
+    const rect = modalImg.getBoundingClientRect();
+    const offsetX = e.clientX - rect.left;
+    const offsetY = e.clientY - rect.top;
+
+    const delta = e.deltaY > 0 ? -0.1 : 0.1;
+    const newScale = Math.min(Math.max(1, scale + delta), 5);
+
+    posX -= (offsetX / scale - offsetX / newScale);
+    posY -= (offsetY / scale - offsetY / newScale);
+
+    scale = newScale;
+
+    modalImg.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+});
+
+/* DRAG (PAN) */
+modalImg.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    startX = e.clientX - posX;
+    startY = e.clientY - posY;
+});
+
+window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    posX = e.clientX - startX;
+    posY = e.clientY - startY;
+    modalImg.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+});
+
+window.addEventListener('mouseup', () => {
+    isDragging = false;
+});
+</script>
+
+</body>
+</html>
